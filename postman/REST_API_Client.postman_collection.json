@@ -1,0 +1,290 @@
+{
+  "info": {
+    "name": "Python REST API Client",
+    "description": "UC10. Select the Python REST API Client - JSONPlaceholder environment. Write operations are simulated by JSONPlaceholder.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get all posts",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/posts"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"HTTP method and resolved URL\", () => {",
+              "    pm.expect(pm.request.method).to.eql(\"GET\");",
+              "    const url = pm.variables.replaceIn(pm.request.url.toString());",
+              "    pm.expect(url).to.eql(pm.variables.get(\"baseUrl\") + \"/posts\");",
+              "});",
+              "pm.test(\"JSON headers and simulated bearer key\", () => {",
+              "    const key = pm.variables.get(\"apiKey\");",
+              "    pm.expect(key, \"Select the JSONPlaceholder environment\").to.be.a(\"string\").and.not.empty;",
+              "    pm.expect(pm.request.headers.get(\"Accept\")).to.eql(\"application/json\");",
+              "    pm.expect(pm.request.headers.get(\"Content-Type\")).to.eql(\"application/json\");",
+              "    const authorization = pm.variables.replaceIn(pm.request.headers.get(\"Authorization\"));",
+              "    pm.expect(authorization === \"Bearer \" + key, \"Bearer header matches the environment\").to.be.true;",
+              "});",
+              "pm.test(\"Response body matches the operation\", () => {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.be.an(\"array\").with.lengthOf(100);",
+              "    pm.expect(result[0]).to.have.keys(\"id\", \"title\", \"body\", \"userId\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get post by ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/posts/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"HTTP method and resolved URL\", () => {",
+              "    pm.expect(pm.request.method).to.eql(\"GET\");",
+              "    const url = pm.variables.replaceIn(pm.request.url.toString());",
+              "    pm.expect(url).to.eql(pm.variables.get(\"baseUrl\") + \"/posts/1\");",
+              "});",
+              "pm.test(\"JSON headers and simulated bearer key\", () => {",
+              "    const key = pm.variables.get(\"apiKey\");",
+              "    pm.expect(key, \"Select the JSONPlaceholder environment\").to.be.a(\"string\").and.not.empty;",
+              "    pm.expect(pm.request.headers.get(\"Accept\")).to.eql(\"application/json\");",
+              "    pm.expect(pm.request.headers.get(\"Content-Type\")).to.eql(\"application/json\");",
+              "    const authorization = pm.variables.replaceIn(pm.request.headers.get(\"Authorization\"));",
+              "    pm.expect(authorization === \"Bearer \" + key, \"Bearer header matches the environment\").to.be.true;",
+              "});",
+              "pm.test(\"Response body matches the operation\", () => {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.id).to.eql(1);",
+              "    pm.expect(result).to.have.keys(\"id\", \"title\", \"body\", \"userId\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create a post",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/posts",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Python REST API\",\n  \"body\": \"Learning HTTP requests\",\n  \"userId\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"HTTP method and resolved URL\", () => {",
+              "    pm.expect(pm.request.method).to.eql(\"POST\");",
+              "    const url = pm.variables.replaceIn(pm.request.url.toString());",
+              "    pm.expect(url).to.eql(pm.variables.get(\"baseUrl\") + \"/posts\");",
+              "});",
+              "pm.test(\"JSON headers and simulated bearer key\", () => {",
+              "    const key = pm.variables.get(\"apiKey\");",
+              "    pm.expect(key, \"Select the JSONPlaceholder environment\").to.be.a(\"string\").and.not.empty;",
+              "    pm.expect(pm.request.headers.get(\"Accept\")).to.eql(\"application/json\");",
+              "    pm.expect(pm.request.headers.get(\"Content-Type\")).to.eql(\"application/json\");",
+              "    const authorization = pm.variables.replaceIn(pm.request.headers.get(\"Authorization\"));",
+              "    pm.expect(authorization === \"Bearer \" + key, \"Bearer header matches the environment\").to.be.true;",
+              "});",
+              "pm.test(\"Request body has the required JSON fields\", () => {",
+              "    const payload = JSON.parse(pm.request.body.raw);",
+              "    pm.expect(payload.title).to.be.a(\"string\").and.not.empty;",
+              "    pm.expect(payload.body).to.be.a(\"string\").and.not.empty;",
+              "    pm.expect(payload.userId).to.be.a(\"number\").and.above(0);",
+              "});",
+              "pm.test(\"Response body matches the operation\", () => {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.id).to.eql(101);",
+              "    const payload = JSON.parse(pm.request.body.raw);",
+              "    pm.expect(result).to.deep.include(payload);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update a post",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/posts/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Updated title\",\n  \"body\": \"Updated body\",\n  \"userId\": 2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"HTTP method and resolved URL\", () => {",
+              "    pm.expect(pm.request.method).to.eql(\"PUT\");",
+              "    const url = pm.variables.replaceIn(pm.request.url.toString());",
+              "    pm.expect(url).to.eql(pm.variables.get(\"baseUrl\") + \"/posts/1\");",
+              "});",
+              "pm.test(\"JSON headers and simulated bearer key\", () => {",
+              "    const key = pm.variables.get(\"apiKey\");",
+              "    pm.expect(key, \"Select the JSONPlaceholder environment\").to.be.a(\"string\").and.not.empty;",
+              "    pm.expect(pm.request.headers.get(\"Accept\")).to.eql(\"application/json\");",
+              "    pm.expect(pm.request.headers.get(\"Content-Type\")).to.eql(\"application/json\");",
+              "    const authorization = pm.variables.replaceIn(pm.request.headers.get(\"Authorization\"));",
+              "    pm.expect(authorization === \"Bearer \" + key, \"Bearer header matches the environment\").to.be.true;",
+              "});",
+              "pm.test(\"Request body has the required JSON fields\", () => {",
+              "    const payload = JSON.parse(pm.request.body.raw);",
+              "    pm.expect(payload.title).to.be.a(\"string\").and.not.empty;",
+              "    pm.expect(payload.body).to.be.a(\"string\").and.not.empty;",
+              "    pm.expect(payload.userId).to.be.a(\"number\").and.above(0);",
+              "});",
+              "pm.test(\"Response body matches the operation\", () => {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.id).to.eql(1);",
+              "    const payload = JSON.parse(pm.request.body.raw);",
+              "    pm.expect(result).to.deep.include(payload);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete a post",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/posts/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"HTTP method and resolved URL\", () => {",
+              "    pm.expect(pm.request.method).to.eql(\"DELETE\");",
+              "    const url = pm.variables.replaceIn(pm.request.url.toString());",
+              "    pm.expect(url).to.eql(pm.variables.get(\"baseUrl\") + \"/posts/1\");",
+              "});",
+              "pm.test(\"JSON headers and simulated bearer key\", () => {",
+              "    const key = pm.variables.get(\"apiKey\");",
+              "    pm.expect(key, \"Select the JSONPlaceholder environment\").to.be.a(\"string\").and.not.empty;",
+              "    pm.expect(pm.request.headers.get(\"Accept\")).to.eql(\"application/json\");",
+              "    pm.expect(pm.request.headers.get(\"Content-Type\")).to.eql(\"application/json\");",
+              "    const authorization = pm.variables.replaceIn(pm.request.headers.get(\"Authorization\"));",
+              "    pm.expect(authorization === \"Bearer \" + key, \"Bearer header matches the environment\").to.be.true;",
+              "});",
+              "pm.test(\"Response body matches the operation\", () => {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({});",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
