@@ -4,6 +4,7 @@ Post Service
 UC2 - Fetch all posts
 UC3 - Fetch post by ID
 UC4 - Create post
+UC5 - Update post
 """
 
 from api_client.client import APIClient
@@ -38,6 +39,26 @@ class PostService:
     # UC4 - Create post
     def create_post(self, title, body, user_id):
 
+        data = self._build_payload(title, body, user_id)
+        response = self.client.post("/posts", data)
+        response.raise_for_status()
+
+        return response.json()
+
+    # UC5 - Update post
+    def update_post(self, post_id, title, body, user_id):
+
+        if type(post_id) is not int or post_id <= 0:
+            raise ValueError("Post ID must be a positive integer")
+
+        data = self._build_payload(title, body, user_id)
+        response = self.client.put(f"/posts/{post_id}", data)
+        response.raise_for_status()
+
+        return response.json()
+
+    def _build_payload(self, title, body, user_id):
+
         if not isinstance(title, str) or not title.strip():
             raise ValueError("Title must not be empty")
 
@@ -47,15 +68,8 @@ class PostService:
         if type(user_id) is not int or user_id <= 0:
             raise ValueError("User ID must be a positive integer")
 
-        # Construct the JSON request payload
-        data = {
+        return {
             "title": title.strip(),
             "body": body.strip(),
             "userId": user_id
         }
-
-        response = self.client.post("/posts", data)
-
-        response.raise_for_status()
-
-        return response.json()
