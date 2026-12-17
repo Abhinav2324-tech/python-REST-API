@@ -3,6 +3,7 @@ Post Service
 
 UC2 - Fetch all posts
 UC3 - Fetch post by ID
+UC4 - Create post
 """
 
 from api_client.client import APIClient
@@ -29,6 +30,31 @@ class PostService:
             raise ValueError("Post ID must be a positive integer")
 
         response = self.client.get(f"/posts/{post_id}")
+
+        response.raise_for_status()
+
+        return response.json()
+
+    # UC4 - Create post
+    def create_post(self, title, body, user_id):
+
+        if not isinstance(title, str) or not title.strip():
+            raise ValueError("Title must not be empty")
+
+        if not isinstance(body, str) or not body.strip():
+            raise ValueError("Body must not be empty")
+
+        if type(user_id) is not int or user_id <= 0:
+            raise ValueError("User ID must be a positive integer")
+
+        # Construct the JSON request payload
+        data = {
+            "title": title.strip(),
+            "body": body.strip(),
+            "userId": user_id
+        }
+
+        response = self.client.post("/posts", data)
 
         response.raise_for_status()
 
