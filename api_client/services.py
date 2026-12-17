@@ -5,6 +5,7 @@ UC2 - Fetch all posts
 UC3 - Fetch post by ID
 UC4 - Create post
 UC5 - Update post
+UC6 - Delete post
 """
 
 from api_client.client import APIClient
@@ -54,6 +55,20 @@ class PostService:
         data = self._build_payload(title, body, user_id)
         response = self.client.put(f"/posts/{post_id}", data)
         response.raise_for_status()
+
+        return response.json()
+
+    # UC6 - Delete post
+    def delete_post(self, post_id):
+
+        if type(post_id) is not int or post_id <= 0:
+            raise ValueError("Post ID must be a positive integer")
+
+        response = self.client.delete(f"/posts/{post_id}")
+        response.raise_for_status()
+
+        if not response.content.strip():
+            return {}
 
         return response.json()
 
