@@ -2,11 +2,12 @@
 HTTP Client
 
 UC1 - Handle HTTP requests using the requests library.
+UC7 - Send JSON and authorization headers with every request.
 """
 
 import requests
 
-from api_client.config import BASE_URL, TIMEOUT
+from api_client.config import BASE_URL, TIMEOUT, get_headers
 
 
 class APIClient:
@@ -15,11 +16,15 @@ class APIClient:
         self.base_url = BASE_URL
         self.timeout = TIMEOUT
 
+        # UC7 - Configure headers once for the client
+        self.headers = get_headers()
+
     def get(self, endpoint):
         url = self.base_url + endpoint
 
         return requests.get(
             url,
+            headers=self.headers,
             timeout=self.timeout
         )
 
@@ -29,6 +34,7 @@ class APIClient:
         return requests.post(
             url,
             json=data,
+            headers=self.headers,
             timeout=self.timeout
         )
 
@@ -38,6 +44,7 @@ class APIClient:
         return requests.put(
             url,
             json=data,
+            headers=self.headers,
             timeout=self.timeout
         )
 
@@ -46,5 +53,6 @@ class APIClient:
 
         return requests.delete(
             url,
+            headers=self.headers,
             timeout=self.timeout
         )
